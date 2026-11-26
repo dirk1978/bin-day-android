@@ -9,19 +9,21 @@ import java.util.Locale
 
 /**
  * Brown bin weeks from the council's 2026 leaflets: fortnightly, from the week
- * commencing [first] to the week commencing [last] (both Mondays). A and C
- * share weeks; C is Redditch's calendar for 3 border streets and stops
- * earlier. Update these, and Council.GARDEN_STREETS_URL, each January.
+ * commencing [first] to the week commencing [last] (both Mondays). A and C share
+ * weeks (C is Redditch's calendar for 3 border streets). The council reissued
+ * the A and B leaflets on 24 Nov 2026, ending the season two weeks early: A and
+ * C now both end w/e 20 Nov, B w/e 27 Nov. Update these, and
+ * Council.GARDEN_STREETS_URL, each January.
  */
 enum class GardenCalendar(val first: LocalDate, val last: LocalDate, val label: String) {
-  A(LocalDate.of(2026, 2, 23), LocalDate.of(2026, 11, 30), "fortnightly, 23 Feb to 4 Dec"),
-  B(LocalDate.of(2026, 3, 2), LocalDate.of(2026, 12, 7), "fortnightly, 2 Mar to 11 Dec"),
+  A(LocalDate.of(2026, 2, 23), LocalDate.of(2026, 11, 16), "fortnightly, 23 Feb to 20 Nov"),
+  B(LocalDate.of(2026, 3, 2), LocalDate.of(2026, 11, 23), "fortnightly, 2 Mar to 27 Nov"),
   C(LocalDate.of(2026, 2, 23), LocalDate.of(2026, 11, 16), "fortnightly, 23 Feb to 20 Nov"),
 }
 
 /** A household's brown bin: which calendar's weeks, and which weekday. */
 data class GardenRound(val calendar: GardenCalendar, val day: DayOfWeek) {
-  /** "Fridays, Calendar B (fortnightly, 2 Mar to 11 Dec)". */
+  /** "Fridays, Calendar B (fortnightly, 2 Mar to 27 Nov)". */
   fun describe(): String {
     val name = day.name.lowercase(Locale.UK).replaceFirstChar { it.titlecase(Locale.UK) }
     return "${name}s, Calendar ${calendar.name} (${calendar.label})"

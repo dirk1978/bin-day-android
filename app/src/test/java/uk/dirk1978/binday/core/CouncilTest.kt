@@ -94,11 +94,11 @@ class CouncilTest {
   @Test fun calendarWeeksMatchTheLeaflets() {
     val b = Collections.brownDates(GardenRound(GardenCalendar.B, FRIDAY))
     assertEquals(d(3, 6), b.first()) // W/C 2 Mar
-    assertEquals(d(12, 11), b.last()) // W/E 11 Dec
+    assertEquals(d(11, 27), b.last()) // W/E 27 Nov (reissued 24 Nov)
     assertTrue(d(10, 2) in b)
     assertFalse(d(10, 9) in b)
     val a = Collections.brownDates(GardenRound(GardenCalendar.A, MONDAY))
-    assertEquals(listOf(d(2, 23), d(11, 30)), listOf(a.first(), a.last())) // W/E 4 Dec
+    assertEquals(listOf(d(2, 23), d(11, 16)), listOf(a.first(), a.last())) // W/E 20 Nov (reissued 24 Nov)
     val c = Collections.brownDates(GardenRound(GardenCalendar.C, MONDAY))
     assertEquals(listOf(d(2, 23), d(11, 16)), listOf(c.first(), c.last())) // W/E 20 Nov
   }
@@ -122,10 +122,11 @@ class CouncilTest {
   }
 
   @Test fun brownStopsAtTheHorizonAndTheSeason() {
-    val late = mapOf(d(12, 10) to listOf("Green"), d(12, 17) to listOf("Grey"))
+    // B's last week is w/c 23 Nov (reissued leaflet); nothing brown after it.
+    val late = mapOf(d(11, 26) to listOf("Green"), d(12, 3) to listOf("Grey"), d(12, 10) to listOf("Green"))
     assertEquals(
-      listOf("2026-12-10 Green+Brown", "2026-12-17 Grey"),
-      Collections.upcoming(late, d(12, 1), GardenChoice.Round(GardenRound(GardenCalendar.B, THURSDAY))).summary(),
+      listOf("2026-11-26 Green+Brown", "2026-12-03 Grey", "2026-12-10 Green"),
+      Collections.upcoming(late, d(11, 25), GardenChoice.Round(GardenRound(GardenCalendar.B, THURSDAY))).summary(),
     )
     val nextYear = mapOf(d(3, 4, 2027) to listOf("Green"))
     assertEquals(
@@ -173,6 +174,6 @@ class CouncilTest {
     assertEquals("Green, Grey and Brown bins", Collections.describe(listOf("Green", "Grey", "Brown")))
     assertEquals("tomorrow", Collections.whenLabel(d(10, 2), d(10, 1)))
     assertEquals("Thursday", Collections.whenLabel(d(10, 8), d(10, 2)))
-    assertEquals("Fridays, Calendar B (fortnightly, 2 Mar to 11 Dec)", GardenRound(GardenCalendar.B, FRIDAY).describe())
+    assertEquals("Fridays, Calendar B (fortnightly, 2 Mar to 27 Nov)", GardenRound(GardenCalendar.B, FRIDAY).describe())
   }
 }

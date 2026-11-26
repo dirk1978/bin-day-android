@@ -42,8 +42,8 @@ Updates install over the top and keep your settings.
 - Brown bins aren't on that site, because garden waste is a paid extra. They
   come from the council's
   [garden waste street list](https://www.bromsgrove.gov.uk/residents/my-place/bins-and-recycling/garden-waste-service/garden-waste-collection-dates-2026/)
-  and the 2026 calendars (A: fortnightly w/c 23 Feb to w/e 4 Dec; B: w/c 2 Mar
-  to w/e 11 Dec; C: A's weeks, ending w/e 20 Nov).
+  and the 2026 calendars (A: fortnightly w/c 23 Feb to w/e 20 Nov; B: w/c 2 Mar
+  to w/e 27 Nov; C: A's weeks; A and B as reissued 24 Nov 2026).
 - **Each January**, update `GardenCalendar` in `core/Collections.kt` and
   `Council.GARDEN_STREETS_URL` from the council's new leaflets. Until then no
   brown dates are added for the new year.
